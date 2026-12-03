@@ -14,19 +14,17 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 FA_PYTHON=.venv/bin/python ./build.sh
 
-# 共享机：自动分配一张卡，run.sh 使用并校验 TASK_DEVICE。
-export TASKQUEUE_DEVICE_CONF=/path/to/performance-task-submit.conf
-task-submit --device auto --device-num 1 --run './run.sh'
+# 直接在设备 0 上运行；按目标机器情况修改设备号。
+./run.sh 0
 cat outputs/latest/result.json
 ```
 
 工具链不在默认位置时指定 `CANN_ROOT`；需要其他 A5 型号配置时通过 `FA_SOC` 传给构建。运行时读取实际 SoC，重新调用原版 tiling；若返回的 key 与编译版本不匹配，会报错而不会错误下发。
 
-在自有设备、不使用 TaskQueue 的环境，执行器也可直接接收设备参数：
+`run.sh` 的第一个参数是设备号，第二个可选参数是结果目录：
 
 ```bash
-source /usr/local/Ascend/cann/set_env.sh
-./build/fa_run --device DEVICE_ID --input build/input/random --output outputs/manual
+./run.sh 1 outputs/device1
 ```
 
 默认预热 5 次、计时 20 次。每次计时结束后，与由 **已量化的 FP16 输入**计算出的 NumPy FP64 参考结果比较；容差为 `atol=0.002, rtol=0.002`。失败返回非零退出码。

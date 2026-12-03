@@ -1,5 +1,7 @@
 # 本机实测：2026-12-03
 
+以下是初版 `86c1f0d` 在开发机采集的历史结果，任务 ID 用于追溯。复现命令已改为目标机直接运行。
+
 **原版 arch35 kernel 已在 A5 上运行并通过数值验证。** CANN profiler 的 kernel 平均耗时为 **5.509 µs**。这是一个小规模固定配置的结果，不是版本优化对比。
 
 配置：FP16 / BNSD，`B=1, N=8, Sq=Skv=128, D=128`，无 mask、dropout、PSE、RoPE。上游提交 `368187bcd453c442d5c752ac4f79d59da28fed18`，CANN 9.3.0，AArch64 / GCC 12.3.1。
@@ -8,7 +10,7 @@
 
 - 冒烟任务：`task_20261203_164326_47367018090`，自动分配设备 **7**。
 - 正式测量：`task_20261203_165426_11829848348`，自动分配设备 **5**，SoC **Ascend950DT_9581**，32 Cube / 64 Vector 核。
-- 使用工作区 `performance-task-submit.conf`，未固定卡号；下列各测量方式在同一次设备分配中完成。
+- 历史采集由开发机队列自动分配单卡；下列各测量方式在同一次设备分配中完成。
 - 单次、连续提交和 profiler 三组分别预热 5 次，再采样 20 次。连续提交每个采样包含 100 次 kernel；其余每个采样一次。每个采样结束后校验输出，校验不计入测量区间。
 - 随机输入最大绝对误差 **8.7753e-5**，RMSE **1.3236e-5**；`Q=0` 时输出等于 `mean(V)` 的额外检查也通过，最大绝对误差 **3.9518e-5**。
 - 原版 Host tiling 返回：key `2328361009230643760`、**16 blocks**、**1,496 B tiling**、**16 MiB workspace**。原始 tiling 与 kernel 源码均通过逐文件哈希校验。
@@ -38,14 +40,15 @@
 原始读数、25 条 profiler 记录、输入哈希及构建文件哈希在 [results/2026-12-03](results/2026-12-03/)。`op_summary.csv` 前 5 条为预热，后 20 条为本表采样。
 
 ```bash
-# 编译并准备输入后，普通测量：
-task-submit --device auto --device-num 1 --run './run.sh'
+# 编译并准备输入后，在设备 0 上普通测量：
+./run.sh 0
 
 # 同一个程序连续提交，每次取 100 次平均间隔：
-task-submit --device auto --device-num 1 --run 'source /usr/local/Ascend/cann/set_env.sh && ./build/fa_run --device "$TASK_DEVICE" --input build/input/random --output outputs/batch --warmup 5 --samples 20 --repeats 100'
+source /usr/local/Ascend/cann/set_env.sh
+./build/fa_run --device 0 --input build/input/random --output outputs/batch --warmup 5 --samples 20 --repeats 100
 
 # 可选：CANN msprof；使用具备 CANN profiler 依赖的 Python 环境。
-task-submit --device auto --device-num 1 --run 'source /usr/local/Ascend/cann/set_env.sh && msprof --application="bash ./run.sh outputs/profile-run" --output=outputs/profile --aic-metrics=PipeUtilization --task-time=on'
+msprof --application="bash ./run.sh 0 outputs/profile-run" --output=outputs/profile --aic-metrics=PipeUtilization --task-time=on
 ```
 
 本次最初离线编译使用的 `Ascend950PR_9599` 与实际 `Ascend950DT_9581` 均产生相同的 tiling 原始字节和模板参数，已逐字节核验；运行时始终使用实际设备重新计算的 tiling。工程默认值已设为实测设备型号。

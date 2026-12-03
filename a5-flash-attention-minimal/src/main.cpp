@@ -7,7 +7,6 @@
 #include <algorithm>
 #include <chrono>
 #include <cmath>
-#include <cstdlib>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
@@ -60,10 +59,6 @@ Options Parse(int argc, char** argv) {
         o.repeats < 1 || o.samples > 10000 || o.repeats > 10000)
         throw std::runtime_error("usage: fa_run --device N --input DIR --output DIR "
                                  "[--warmup 5 --samples 20 --repeats 1]");
-    if (const char* allocated = std::getenv("TASK_DEVICE")) {
-        if (std::string(allocated) != std::to_string(o.device))
-            throw std::runtime_error("--device must match the single device allocated in TASK_DEVICE");
-    }
     return o;
 }
 
@@ -173,7 +168,7 @@ int main(int argc, char** argv) {
         ACL(aclrtGetDeviceInfo(options.device, ACL_DEV_ATTR_VECTOR_CORE_NUM, &vector_count));
         if (tiling.block_dim > static_cast<uint32_t>(cube_count))
             throw std::runtime_error("Official blockDim exceeds device Cube core capacity");
-        std::cout << "TASK_DEVICE=" << options.device << " soc=" << soc << " Cube=" << cube_count
+        std::cout << "device=" << options.device << " soc=" << soc << " Cube=" << cube_count
                   << " Vector=" << vector_count << " blockDim=" << tiling.block_dim << '\n';
         auto* q = runtime.Allocate(query.size() * 2, query.data());
         auto* k = runtime.Allocate(key.size() * 2, key.data());
