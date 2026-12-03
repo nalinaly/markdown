@@ -1,0 +1,3 @@
+vendor/ops-transformer/** linguist-vendored
+include/generated_tiling_load.h linguist-generated whitespace=-blank-at-eol
+results/** linguist-generated

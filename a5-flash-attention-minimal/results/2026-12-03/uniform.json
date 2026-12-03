@@ -1,0 +1,18 @@
+{
+  "device": 5,
+  "soc": "Ascend950DT_9581",
+  "cube_cores": 32,
+  "vector_cores": 64,
+  "tiling_key": 2328361009230643760,
+  "block_dim": 16,
+  "workspace_bytes": 16777216,
+  "host_tiling_us": 179.41,
+  "warmup": 2,
+  "samples": 1,
+  "repeats_per_sample": 1,
+  "passed": true,
+  "max_absolute_error": 3.95178794861e-05,
+  "rmse": 9.00547196449e-06,
+  "event_us_per_launch": [14.5840002224],
+  "host_us_per_launch": [319.86]
+}

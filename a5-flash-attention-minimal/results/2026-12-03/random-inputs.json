@@ -1,0 +1,36 @@
+{
+  "seed": 2026,
+  "uniform_query": false,
+  "configuration": {
+    "soc": "Ascend950PR_9599",
+    "tiling_key": 2328361009230643760,
+    "block_dim": 16,
+    "workspace_bytes": 16777216,
+    "tiling_bytes": 1496,
+    "aic_count": 36,
+    "aiv_count": 72,
+    "query_shape": [
+      1,
+      8,
+      128,
+      128
+    ],
+    "kv_shape": [
+      1,
+      8,
+      128,
+      128
+    ],
+    "scale": 0.0883883461356163
+  },
+  "numpy_version": "2.5.4",
+  "reference_precision": "float64 from stored FP16 inputs",
+  "files_sha256": {
+    "query.bin": "25bd6aa25315575b3fa6b3b0303e7a1549399164ab0576632f94071aa2d48f05",
+    "key.bin": "554101d951f8ee5c2d7ef7cf02564f62141ac87c22df134c1366ad11f40f253f",
+    "value.bin": "eb0e1f3c30ac7886735ee9e1ee9984fd9b478037c4fb80fbfdfb60f5e52fb51a",
+    "reference.bin": "46b7f1f4d2cd4850c458a505b5b55881813b815ce7f7507599ecf5c0be043e6b",
+    "reference_max.bin": "e23818c35a9e164ace3f8b85eed8a08ea35fd7837d4074e6980fad51eed4c1e4",
+    "reference_sum.bin": "d27a72bfa1a1fcc6a9f66ff34d53eff68ec458468fdae0c70b0076a850bc80be"
+  }
+}

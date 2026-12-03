@@ -1,0 +1,26 @@
+{
+  "upstream_commit": "368187bcd453c442d5c752ac4f79d59da28fed18",
+  "task": "task_20261203_165426_11829848348",
+  "device": 5,
+  "soc": "Ascend950DT_9581",
+  "source_sha256": {
+    "src/tiling_main.cpp": "a473444c4a292b89627f948dd07ba93e58d3b078a2b2aece644427598bfbafb9",
+    "src/tiling_adapter.cpp": "79b8063758c8f1f0e3b489f8fe4347be20fb4aeb93468fc89ee47b0555ba74ba",
+    "src/main.cpp": "c135bd5e02c0c0a5418015d52d7c9e1d5240e2e191486bb600f3606e93486850",
+    "src/kernel.cpp": "62d5a2e11b2546d184b4900c586072d41f2b1f8f6ee8908baee04edd86aba9c2",
+    "include/kernel_launch.h": "0867629530e807d7aeb10675f38f9c33a5cb0d81eb4f003feab633a1549606a1",
+    "include/case_config.h": "06a96bf8defab836a17f1150ba7b511a6bc8bf4abebc5ddad2c98213a4f226ab",
+    "include/tiling_adapter.h": "b60bbdab2dca8f21ebe8b6aab8d6b08037122cbf329ec406572bf442ade399c8",
+    "include/generated_tiling_load.h": "b7ae18425b8f1f30930c08f5215cfcba181e3fdd138bf289de7f40fc95ddbce7"
+  },
+  "binaries_sha256": {
+    "build-clean/fa_run": "370bd5d4ac16940ec0e7751eb7917abe4853f58a522464d7bcc17d3c047f5c51",
+    "build-clean/libfa_kernel.a": "f62752c762aa9ee57ddd42b24413e81ea6316198cfcdfbb003ce69ee6e2cafd8"
+  },
+  "profiler_samples": {
+    "warmup": 5,
+    "measured": 20,
+    "mean_kernel_us": 5.509
+  },
+  "methods": "Single, batch and profiled measurements are different timing methods on one revision, not an A/B speedup comparison."
+}

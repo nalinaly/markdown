@@ -1,0 +1,16 @@
+{
+  "package": "CANN 9.3.0",
+  "generator": "python/site-packages/tbe/tikcpp/get_op_tiling.py",
+  "generator_sha256": "58bd6f7637bf54c91bf62491bf3690d682476e417981dddee1703b39dac161d4",
+  "function": "gen_dynamic_shape_v2",
+  "arguments": [
+    "FlashAttentionMinimal",
+    "optiling::FlashAttentionScoreSimplifiedTilingData"
+  ],
+  "options": {
+    "ascendc_short_soc_version": "Ascend950",
+    "ascendc_tiling_no_register": false
+  },
+  "generated_file": "include/generated_tiling_load.h",
+  "generated_sha256": "b7ae18425b8f1f30930c08f5215cfcba181e3fdd138bf289de7f40fc95ddbce7"
+}

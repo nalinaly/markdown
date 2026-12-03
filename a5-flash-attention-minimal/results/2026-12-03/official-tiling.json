@@ -1,0 +1,12 @@
+{
+  "soc": "Ascend950DT_9581",
+  "tiling_key": 2328361009230643760,
+  "block_dim": 16,
+  "workspace_bytes": 16777216,
+  "tiling_bytes": 1496,
+  "aic_count": 32,
+  "aiv_count": 64,
+  "query_shape": [1, 8, 128, 128],
+  "kv_shape": [1, 8, 128, 128],
+  "scale": 0.088388346135616302
+}
